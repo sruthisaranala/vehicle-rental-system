@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import api from "../services/api";
 import { useNavigate } from "react-router-dom";
@@ -7,65 +8,92 @@ function Login() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
-
-  const [password, setPassword] =
-    useState("");
+  const [password, setPassword] = useState("");
 
   async function handleSubmit(e) {
 
     e.preventDefault();
 
-    const response = await api.get(
-      `/users?email=${email}&password=${password}`
-    );
+    try {
 
-    if (response.data.length > 0) {
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(response.data[0])
+      const response = await api.get(
+        `/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
       );
 
-      navigate("/");
-      window.location.reload();
+      if (response.data.length > 0) {
 
-    } else {
+        const loggedInUser = response.data[0];
 
-      alert("Invalid Credentials");
+        localStorage.setItem(
+          "user",
+          JSON.stringify(loggedInUser)
+        );
+
+        // Redirect according to user role
+
+        if (loggedInUser.role === "admin") {
+
+          navigate("/admin");
+
+        } else {
+
+          navigate("/");
+
+        }
+
+        window.location.reload();
+
+      } else {
+
+        alert("Invalid Credentials");
+
+      }
+
+    } catch (error) {
+
+      console.error("Login Error:", error);
+      alert("Something went wrong. Please try again.");
 
     }
+
   }
 
   return (
-<div className='auth-container'>
-<div className='auth-card'>
 
-    <form onSubmit={handleSubmit}>
+    <div className='auth-container'>
 
-      <input
-        type="email"
-        placeholder="Email"
-        onChange={(e) =>
-          setEmail(e.target.value)
-        }
-      />
+      <div className='auth-card'>
 
-      <input
-        type="password"
-        placeholder="Password"
-        onChange={(e) =>
-          setPassword(e.target.value)
-        }
-      />
+        <form onSubmit={handleSubmit}>
 
-      <button className='submit-btn'>
-        Login
-      </button>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-    </form>
-</div>
-</div>
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <button className='submit-btn'>
+            Login
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
   );
+
 }
 
 export default Login;

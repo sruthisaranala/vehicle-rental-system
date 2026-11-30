@@ -1,6 +1,4 @@
-
 import { Routes, Route } from "react-router-dom";
-
 import Home from "../pages/Home";
 import Vehicles from "../pages/Vehicles";
 import VehicleDetails from "../pages/VehicleDetails";
@@ -16,22 +14,18 @@ import MyBooking from "../pages/MyBooking";
 function AppRoutes() {
   return (
     <Routes>
-
       <Route
         path="/"
         element={<Home />}
       />
-
       <Route
         path="/vehicles"
         element={<Vehicles />}
       />
-
       <Route
         path="/vehicles/:id"
         element={<VehicleDetails />}
       />
-
       <Route
         path="/add-vehicle"
         element={
@@ -40,7 +34,6 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-
       <Route
         path="/edit-vehicle/:id"
         element={
@@ -49,17 +42,14 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-
       <Route
         path="/register"
         element={<Register />}
       />
-
       <Route
         path="/login"
         element={<Login />}
       />
-
       <Route
         path="/logout"
         element={<Logout />}
@@ -85,5 +75,4 @@ function AppRoutes() {
 </Routes>
   );
 }
-
 export default AppRoutes;

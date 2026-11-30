@@ -1,13 +1,9 @@
-
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../services/api";
-
 function EditVehicles() {
-
   const { id } = useParams();
   const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
     name: "",
     type: "",
@@ -33,37 +29,30 @@ function EditVehicles() {
     cancellationPolicy: "",
     image: ""
   });
-
   useEffect(() => {
     getVehicle();
   }, [id]);
-
   async function getVehicle() {
     try {
       const response = await api.get(
         `/vehicles/${id}`
       );
-
       setFormData({
         ...response.data,
         features: response.data.features || []
       });
-
     } catch (error) {
       console.log(error);
     }
   }
-
   function handleChange(e) {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
   }
-
   async function handleSubmit(e) {
     e.preventDefault();
-
     const vehicleData = {
       ...formData,
       price: Number(formData.price),
@@ -77,27 +66,20 @@ function EditVehicles() {
         ? formData.features.split(",").map(item => item.trim()).filter(Boolean)
         : formData.features
     };
-
     try {
       await api.put(
         `/vehicles/${id}`,
         vehicleData
       );
-
       navigate("/vehicles");
-
     } catch (error) {
       console.log(error);
     }
   }
-
   return (
     <div className="form-container">
-
       <form onSubmit={handleSubmit}>
-
         <h2>Edit Vehicle</h2>
-
         <input
           type="text"
           name="name"
@@ -106,7 +88,6 @@ function EditVehicles() {
           onChange={handleChange}
           required
         />
-
         <select
           name="type"
           value={formData.type}
@@ -117,7 +98,6 @@ function EditVehicles() {
           <option value="Car">Car</option>
           <option value="Bike">Bike</option>
         </select>
-
         <input
           type="text"
           name="brand"
@@ -125,7 +105,6 @@ function EditVehicles() {
           value={formData.brand}
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="category"
@@ -133,7 +112,6 @@ function EditVehicles() {
           value={formData.category}
           onChange={handleChange}
         />
-
         <input
           type="number"
           name="price"
@@ -141,7 +119,6 @@ function EditVehicles() {
           value={formData.price}
           onChange={handleChange}
         />
-
         <input
           type="number"
           name="pricePerDay"
@@ -150,7 +127,6 @@ function EditVehicles() {
           onChange={handleChange}
           required
         />
-
         <input
           type="text"
           name="fuel"
@@ -158,7 +134,6 @@ function EditVehicles() {
           value={formData.fuel}
           onChange={handleChange}
         />
-
         <input
           type="number"
           name="seats"
@@ -166,7 +141,6 @@ function EditVehicles() {
           value={formData.seats}
           onChange={handleChange}
         />
-
         <input
           type="number"
           name="modelYear"
@@ -174,7 +148,6 @@ function EditVehicles() {
           value={formData.modelYear}
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="transmission"
@@ -182,7 +155,6 @@ function EditVehicles() {
           value={formData.transmission}
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="mileage"
@@ -190,7 +162,6 @@ function EditVehicles() {
           value={formData.mileage}
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="color"
@@ -198,7 +169,6 @@ function EditVehicles() {
           value={formData.color}
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="location"
@@ -206,7 +176,6 @@ function EditVehicles() {
           value={formData.location}
           onChange={handleChange}
         />
-
         <select
           name="availability"
           value={formData.availability}
@@ -215,7 +184,6 @@ function EditVehicles() {
           <option value="Available">Available</option>
           <option value="Not Available">Not Available</option>
         </select>
-
         <input
           type="number"
           name="rating"
@@ -223,7 +191,6 @@ function EditVehicles() {
           value={formData.rating}
           onChange={handleChange}
         />
-
         <input
           type="number"
           name="totalReviews"
@@ -231,7 +198,6 @@ function EditVehicles() {
           value={formData.totalReviews}
           onChange={handleChange}
         />
-
         <input
           type="number"
           name="securityDeposit"
@@ -239,7 +205,6 @@ function EditVehicles() {
           value={formData.securityDeposit}
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="insurance"
@@ -247,7 +212,6 @@ function EditVehicles() {
           value={formData.insurance}
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="registrationNumber"
@@ -255,14 +219,12 @@ function EditVehicles() {
           value={formData.registrationNumber}
           onChange={handleChange}
         />
-
         <textarea
           name="description"
           placeholder="Vehicle Description"
           value={formData.description}
           onChange={handleChange}
         />
-
         <textarea
           name="features"
           placeholder="Features (comma separated)"
@@ -273,7 +235,6 @@ function EditVehicles() {
           }
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="cancellationPolicy"
@@ -281,7 +242,6 @@ function EditVehicles() {
           value={formData.cancellationPolicy}
           onChange={handleChange}
         />
-
         <input
           type="text"
           name="image"
@@ -289,14 +249,11 @@ function EditVehicles() {
           value={formData.image}
           onChange={handleChange}
         />
-
         <button className="submit-btn">
           Update Vehicle
         </button>
-
       </form>
     </div>
   );
 }
-
 export default EditVehicles;
